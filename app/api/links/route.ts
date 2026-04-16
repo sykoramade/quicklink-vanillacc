@@ -3,7 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { links } from "@/lib/schema";
-import { eq, isNull, desc } from "drizzle-orm";
+import { eq, isNull, desc, and } from "drizzle-orm";
 import { generateSlug, isValidUrl, isValidSlug } from "@/lib/utils";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { z } from "zod";
@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
     const userLinks = await db
       .select()
       .from(links)
-      .where(eq(links.userId, session.user.id) && isNull(links.deletedAt))
+      .where(and(eq(links.userId, session.user.id), isNull(links.deletedAt)))
       .orderBy(desc(links.createdAt));
 
     return NextResponse.json({ links: userLinks });
