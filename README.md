@@ -4,6 +4,8 @@ A production-ready URL shortener built with Next.js 14, TypeScript, and Postgres
 
 **Live demo:** https://quicklink-vanillacc.vercel.app
 
+**GitHub:** https://github.com/sykoramade/quicklink-vanillacc
+
 ## Test Account
 
 For evaluation:
